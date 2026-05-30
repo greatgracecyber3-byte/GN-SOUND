@@ -1,0 +1,935 @@
+<!--
+  GN STUDIOS — services.html
+  Page: Services
+  Last updated: 2026-05-30
+  Step: 2 of 5
+
+  Built this session:
+  - Navigation (copied exactly from index.html)
+  - Floating WhatsApp button
+  - Page hero (50vh) with grain overlay
+  - All 6 service cards with icons, descriptions, feature bullets, and Book buttons
+  - Pricing teaser strip with WhatsApp CTA
+  - Footer (copied exactly from index.html)
+  - Scroll reveal animations
+  - Full mobile responsiveness
+
+  To do:
+  - Replace emoji icons with custom SVG icons if desired
+  - Add real pricing when ready
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GN Studios services — Audio Production, Video Production, Podcasts, Live Sessions, Live Recording, and Graphics & Design. Nairobi, Kenya." />
+  <title>Services — GN Studios | Great Nation Hub</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       DESIGN TOKENS
+    ============================================= */
+    :root {
+      --navy:        #050d1a;
+      --navy-mid:    #0a1628;
+      --navy-light:  #112240;
+      --gold:        #c9a84c;
+      --gold-bright: #ffe066;
+      --gold-dim:    #7a6230;
+      --white:       #f0ede4;
+      --white-dim:   #9a9a8a;
+
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 4px;
+      --glow: 0 0 18px rgba(201, 168, 76, 0.45);
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: bodyFadeIn 0.6s ease forwards;
+      overflow-x: hidden;
+    }
+
+    @keyframes bodyFadeIn { to { opacity: 1; } }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* =============================================
+       SCROLL REVEAL
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(5, 13, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+      transition: var(--transition);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--navy);
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .nav-logo-text strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+    .nav-logo-text span {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--white-dim);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      transition: color var(--transition);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a.active { color: var(--gold); }
+
+    .nav-book-btn {
+      padding: 9px 22px;
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      color: var(--gold) !important;
+      font-size: 0.75rem !important;
+      letter-spacing: 2px !important;
+      transition: background var(--transition), color var(--transition) !important;
+    }
+    .nav-book-btn:hover {
+      background: var(--gold) !important;
+      color: var(--navy) !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+      z-index: 1100;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-nav.open { display: flex; opacity: 1; }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: 4px;
+      color: var(--white);
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover,
+    .mobile-nav a.active { color: var(--gold); }
+
+    /* =============================================
+       PAGE HERO
+    ============================================= */
+    #page-hero {
+      position: relative;
+      min-height: 52vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 120px 5% 70px;
+    }
+
+    #page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--navy);
+      z-index: 0;
+    }
+
+    /* Grain texture */
+    #page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-diagonal {
+      position: absolute;
+      right: -10%;
+      top: 0;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(160deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+      clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 700px;
+    }
+
+    .page-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      border-left: 2px solid var(--gold);
+      padding-left: 12px;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: 3px;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .page-title .gold { color: var(--gold); }
+
+    .page-desc {
+      font-size: 1rem;
+      color: var(--white-dim);
+      max-width: 500px;
+      line-height: 1.75;
+    }
+
+    /* =============================================
+       SECTION SHARED
+    ============================================= */
+    section {
+      padding: 90px 5%;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      border-left: 2px solid var(--gold);
+      padding-left: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      letter-spacing: 2px;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--white-dim);
+      max-width: 560px;
+      margin-bottom: 60px;
+      line-height: 1.75;
+    }
+
+    /* =============================================
+       SERVICES GRID
+    ============================================= */
+    #services {
+      background: var(--navy-mid);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--navy);
+      border: 1px solid var(--navy-light);
+      border-radius: 8px;
+      padding: 42px 36px;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: var(--glow);
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 26px;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--white-dim);
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+
+    .service-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 30px;
+      flex: 1;
+    }
+
+    .service-features li {
+      font-size: 0.84rem;
+      color: var(--white-dim);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .service-features li::before {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .service-book-btn {
+      display: inline-block;
+      padding: 13px 28px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      font-weight: 600;
+      transition: background var(--transition), color var(--transition);
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .service-book-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* =============================================
+       PRICING TEASER STRIP
+    ============================================= */
+    #pricing-strip {
+      background: var(--navy);
+      padding: 80px 5%;
+      text-align: center;
+      border-top: 1px solid var(--navy-light);
+    }
+
+    .strip-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .strip-inner .section-label {
+      border-left: none;
+      padding-left: 0;
+      text-align: center;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .strip-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 3px;
+      color: var(--white);
+      margin-bottom: 18px;
+      line-height: 1;
+    }
+
+    .strip-desc {
+      color: var(--white-dim);
+      font-size: 0.97rem;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    .strip-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      background: #25D366;
+      color: #fff;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .btn-wa:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 14px 30px;
+      border: 1px solid rgba(201,168,76,0.5);
+      color: var(--gold);
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    #footer {
+      background: var(--navy-mid);
+      padding: 60px 5% 36px;
+      border-top: 1px solid var(--navy-light);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand .footer-tagline {
+      font-size: 0.78rem;
+      color: var(--white-dim);
+      margin-top: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .footer-col h5 {
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      font-size: 0.88rem;
+      color: var(--white-dim);
+      transition: color var(--transition);
+    }
+    .footer-col ul a:hover { color: var(--white); }
+
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid var(--navy-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copyright { font-size: 0.78rem; color: var(--white-dim); }
+
+    .footer-socials { display: flex; gap: 16px; }
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--navy-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--white-dim);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* =============================================
+       FLOATING WHATSAPP
+    ============================================= */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .wa-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 6px 28px rgba(37, 211, 102, 0.6);
+    }
+    .wa-float::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(37, 211, 102, 0.4);
+      animation: waPing 2s ease-in-out infinite;
+    }
+    @keyframes waPing {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0; transform: scale(1.3); }
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .footer-top { flex-direction: column; }
+      .footer-links { flex-direction: column; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       NAVIGATION
+  ============================================= -->
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">GN</div>
+      <div class="nav-logo-text">
+        <strong>GN Studios</strong>
+        <span>Great Nation Hub</span>
+      </div>
+    </a>
+
+        <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="booking.html" class="nav-book-btn">Book Now</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav -->
+    <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="mobile-link">Home</a>
+    <a href="about.html" class="mobile-link">About</a>
+    <a href="services.html" class="mobile-link active">Services</a>
+    <a href="gallery.html" class="mobile-link">Gallery</a>
+    <a href="booking.html" class="mobile-link">Book Now</a>
+  </div>
+
+  <!-- ============================================
+       PAGE HERO
+  ============================================= -->
+  <section id="page-hero">
+    <div class="hero-diagonal"></div>
+    <div class="page-hero-content">
+      <span class="page-eyebrow">What We Offer</span>
+      <h1 class="page-title">OUR<br /><span class="gold">SERVICES</span></h1>
+      <p class="page-desc">
+        From world-class audio to cinematic video — everything you need to sound and look your best, under one roof in Komarock Estates, Nairobi.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SERVICES GRID
+  ============================================= -->
+  <section id="services">
+    <p class="section-label reveal">Six Services. One Studio.</p>
+    <h2 class="section-title reveal">Everything You Need</h2>
+    <p class="section-sub reveal">
+      Whether you're an artist, podcaster, filmmaker, or brand — GN Studios has the tools, space, and talent to bring your project to life.
+    </p>
+
+    <div class="services-grid">
+
+      <!-- Audio Production -->
+      <div class="service-card reveal">
+        <div class="service-icon">🎵</div>
+        <h3>Audio Production</h3>
+        <p>Professional recording, mixing, and mastering for musicians and artists. Crisp, industry-standard sound that is ready for streaming and release.</p>
+        <ul class="service-features">
+          <li>Multi-track recording in an acoustically treated studio</li>
+          <li>Mixing and mastering to international standards</li>
+          <li>Vocal production and sound design</li>
+          <li>Distribution-ready file formats</li>
+        </ul>
+        <a href="booking.html" class="service-book-btn">Book This Service</a>
+      </div>
+
+      <!-- Video Production -->
+      <div class="service-card reveal">
+        <div class="service-icon">🎬</div>
+        <h3>Video Production</h3>
+        <p>Full-service video production from concept and scripting through filming, editing, colour grading, and final delivery. Cinematic quality for every budget.</p>
+        <ul class="service-features">
+          <li>Music videos, brand films, and documentaries</li>
+          <li>Professional lighting and camera setup</li>
+          <li>Post-production editing and colour grading</li>
+          <li>Social media and broadcast delivery formats</li>
+        </ul>
+        <a href="booking.html" class="service-book-btn">Book This Service</a>
+      </div>
+
+      <!-- Podcasts -->
+      <div class="service-card reveal">
+        <div class="service-icon">🎙️</div>
+        <h3>Podcasts</h3>
+        <p>Launch or grow your podcast in our acoustically treated studio. We handle recording, editing, sound design, and distribution-ready delivery from start to finish.</p>
+        <ul class="service-features">
+          <li>Single and multi-guest recording setups</li>
+          <li>Professional audio editing and cleanup</li>
+          <li>Intro/outro music and sound branding</li>
+          <li>Export formats for Spotify, Apple Podcasts, and more</li>
+        </ul>
+        <a href="booking.html" class="service-book-btn">Book This Service</a>
+      </div>
+
+      <!-- Live Sessions -->
+      <div class="service-card reveal">
+        <div class="service-icon">🎤</div>
+        <h3>Live Sessions</h3>
+        <p>Capture the energy of a live performance in studio. Perfect for acoustic sets, stripped-back performances, and session content for social media and press.</p>
+        <ul class="service-features">
+          <li>Live band and solo artist sessions</li>
+          <li>Simultaneous audio and video capture</li>
+          <li>Minimal editing for an authentic live feel</li>
+          <li>Ready for YouTube, Instagram, and press kits</li>
+        </ul>
+        <a href="booking.html" class="service-book-btn">Book This Service</a>
+      </div>
+
+      <!-- Live Recording -->
+      <div class="service-card reveal">
+        <div class="service-icon">📡</div>
+        <h3>Live Recording</h3>
+        <p>On-location or in-studio live recording with multi-track capability. Events, concerts, interviews, and broadcast-quality capture for any scale of production.</p>
+        <ul class="service-features">
+          <li>Multi-track live event recording</li>
+          <li>On-location setup and technical support</li>
+          <li>Broadcast and streaming-ready outputs</li>
+          <li>Post-event mix and mastering</li>
+        </ul>
+        <a href="booking.html" class="service-book-btn">Book This Service</a>
+      </div>
+
+      <!-- Graphics & Design -->
+      <div class="service-card reveal">
+        <div class="service-icon">🎨</div>
+        <h3>Graphics & Design</h3>
+        <p>From album artwork to brand identities and social content — compelling visual design that makes your project look as good as it sounds.</p>
+        <ul class="service-features">
+          <li>Album and EP cover artwork</li>
+          <li>Brand identity and logo design</li>
+          <li>Social media graphics and templates</li>
+          <li>Promotional posters and press materials</li>
+        </ul>
+        <a href="booking.html" class="service-book-btn">Book This Service</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================
+       PRICING TEASER STRIP
+  ============================================= -->
+  <section id="pricing-strip">
+    <div class="strip-inner reveal">
+      <span class="section-label">Pricing</span>
+      <h2 class="strip-title">TRANSPARENT,<br />FLEXIBLE PRICING</h2>
+      <p class="strip-desc">
+        Every project is unique. We offer flexible session rates and custom packages tailored to your budget and goals. Reach out and let's build a plan that works for you.
+      </p>
+      <div class="strip-ctas">
+        <a href="https://wa.me/254705955599" target="_blank" rel="noopener" class="btn-wa">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="white"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.832 4.636 2.236 6.459L4 29l7.879-2.142A12.92 12.92 0 0016 28c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.89 0-3.66-.5-5.193-1.373l-.371-.217-4.68 1.271 1.27-4.543-.24-.39A9.955 9.955 0 016 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.449-7.527c-.298-.149-1.765-.869-2.038-.968-.273-.099-.472-.149-.671.149-.198.298-.77.968-.944 1.167-.173.198-.347.223-.645.074-.298-.149-1.259-.464-2.398-1.48-.887-.789-1.487-1.764-1.661-2.062-.173-.298-.018-.459.13-.607.133-.133.298-.347.447-.521.149-.173.198-.297.298-.496.099-.198.05-.372-.025-.521-.074-.149-.671-1.617-.919-2.214-.242-.58-.487-.501-.671-.51-.173-.008-.372-.01-.571-.01-.198 0-.521.074-.794.372s-1.042 1.018-1.042 2.485 1.066 2.883 1.215 3.082c.149.198 2.1 3.207 5.088 4.497.711.307 1.267.491 1.7.629.714.227 1.365.195 1.879.118.573-.085 1.765-.721 2.013-1.418.248-.696.248-1.293.173-1.418-.074-.124-.273-.198-.571-.347z"/></svg>
+          Get a Custom Quote
+        </a>
+        <a href="booking.html" class="btn-outline">Book a Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+  ============================================= -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="display:inline-flex;">
+          <div class="nav-logo-mark">GN</div>
+          <div class="nav-logo-text">
+            <strong>GN Studios</strong>
+            <span>Great Nation Hub</span>
+          </div>
+        </a>
+        <p class="footer-tagline">Where Sound Meets Vision</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Navigate</h5>
+          <ul>
+                        <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="booking.html">Audio Production</a></li>
+            <li><a href="booking.html">Video Production</a></li>
+            <li><a href="booking.html">Podcasts</a></li>
+            <li><a href="booking.html">Live Sessions</a></li>
+            <li><a href="booking.html">Graphics & Design</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+254705955599">0705 955 599</a></li>
+            <li><a href="mailto:info@gnstudios.co.ke">info@gnstudios.co.ke</a></li>
+            <li><a href="https://wa.me/254705955599" target="_blank">WhatsApp Us</a></li>
+            <li>Komarock, Nairobi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        &copy; <span id="year"></span> GN Studios — Great Nation Hub. All rights reserved. Nairobi, Kenya.
+      </p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+        <a href="#" class="social-link" aria-label="Facebook">👍</a>
+        <a href="https://wa.me/254705955599" class="social-link" aria-label="WhatsApp">💬</a>
+        <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       FLOATING WHATSAPP BUTTON
+  ============================================= -->
+  <a href="https://wa.me/254705955599" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="white"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.832 4.636 2.236 6.459L4 29l7.879-2.142A12.92 12.92 0 0016 28c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.89 0-3.66-.5-5.193-1.373l-.371-.217-4.68 1.271 1.27-4.543-.24-.39A9.955 9.955 0 016 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.449-7.527c-.298-.149-1.765-.869-2.038-.968-.273-.099-.472-.149-.671.149-.198.298-.77.968-.944 1.167-.173.198-.347.223-.645.074-.298-.149-1.259-.464-2.398-1.48-.887-.789-1.487-1.764-1.661-2.062-.173-.298-.018-.459.13-.607.133-.133.298-.347.447-.521.149-.173.198-.297.298-.496.099-.198.05-.372-.025-.521-.074-.149-.671-1.617-.919-2.214-.242-.58-.487-.501-.671-.51-.173-.008-.372-.01-.571-.01-.198 0-.521.074-.794.372s-1.042 1.018-1.042 2.485 1.066 2.883 1.215 3.082c.149.198 2.1 3.207 5.088 4.497.711.307 1.267.491 1.7.629.714.227 1.365.195 1.879.118.573-.085 1.765-.721 2.013-1.418.248-.696.248-1.293.173-1.418-.074-.124-.273-.198-.571-.347z"/></svg>
+  </a>
+
+  <!-- ============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    // ── Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── Hamburger / Mobile Nav
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ── Scroll Reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = `${(i % 6) * 0.08}s`;
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>
